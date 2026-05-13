@@ -404,10 +404,14 @@ struct OfficialReferenceTableView: View {
         if let appURL = Bundle.main.url(forResource: kind.imageName, withExtension: "png") {
             return NSImage(contentsOf: appURL)
         }
-        guard let moduleURL = Bundle.module.url(forResource: kind.imageName, withExtension: "png") else {
+
+        let sourceURL = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
+            .appendingPathComponent("Sources/ChemEGETrainer/Resources")
+            .appendingPathComponent("\(kind.imageName).png")
+        guard FileManager.default.fileExists(atPath: sourceURL.path) else {
             return nil
         }
-        return NSImage(contentsOf: moduleURL)
+        return NSImage(contentsOf: sourceURL)
     }
 }
 

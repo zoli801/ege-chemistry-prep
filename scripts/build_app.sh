@@ -16,6 +16,7 @@ mkdir -p "$APP_DIR/Contents/Resources"
 cp "$ROOT_DIR/.build/release/$APP_NAME" "$APP_DIR/Contents/MacOS/$APP_NAME"
 cp "$ROOT_DIR/Sources/ChemEGETrainer/Resources/"*.png "$APP_DIR/Contents/Resources/"
 swift "$ROOT_DIR/scripts/generate_icon.swift" "$APP_DIR/Contents/Resources/AppIcon.icns"
+strip -S -x "$APP_DIR/Contents/MacOS/$APP_NAME" 2>/dev/null || true
 
 cat > "$APP_DIR/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
